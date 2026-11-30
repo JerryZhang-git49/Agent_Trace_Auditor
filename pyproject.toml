@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-trace-auditor"
+version = "0.1.0"
+description = "Local audit and deterministic replay for a retail support agent"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pydantic>=2.7,<3", "langchain-core>=0.3,<2", "langgraph>=0.2,<2"]
+
+[project.urls]
+Repository = "https://github.com/JerryZhang-git49/Agent_Trace_Auditor"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<9", "pytest-asyncio>=0.24,<1"]
+openai = ["langchain-openai>=0.2,<2"]
+
+[project.scripts]
+trace-auditor = "trace_auditor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["trace_auditor*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
